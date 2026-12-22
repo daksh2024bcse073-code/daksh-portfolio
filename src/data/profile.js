@@ -3,6 +3,7 @@
 //  Items marked TODO are placeholders for you to replace.
 // ============================================================================
 import {
+  Mic,
   ShieldCheck,
   Languages,
   Radar,
@@ -143,6 +144,31 @@ export const skills = [
 ]
 
 export const projects = [
+  {
+    title: 'Jarvis',
+    subtitle: 'Multilingual Windows Voice Assistant',
+    category: 'AI · Speech · Full-stack',
+    icon: Mic,
+    accent: 'accent',
+    description:
+      'A desktop assistant that understands English, Hindi and Hinglish. It runs locally on Windows after setup. The browser demo lets visitors try timers, tasks and arithmetic.',
+    highlights: [
+      'Captured speech with the Web Audio API and transcribed it locally with Whisper Base',
+      'Kept the microphone open through natural pauses and tested recordings over 40 seconds',
+      'Routed app launches through a Go helper and saved reminders and conversations in SQLite',
+      'Streamed Qwen responses through Ollama with controls to interrupt speech and generation',
+    ],
+    metrics: [
+      { value: '5 seconds', label: 'silence before sending' },
+      { value: '1.5B', label: 'Qwen model parameters' },
+    ],
+    tech: ['React', 'Python', 'FastAPI', 'Go', 'SQLite', 'Whisper', 'Ollama', 'Docker'],
+    links: {
+      live: 'https://jarvis-voice-centre.vercel.app/',
+      github: 'https://github.com/daksh2024bcse073-code/Jarvis',
+      study: 'https://jarvis-voice-centre.vercel.app/project/',
+    },
+  },
   {
     title: 'AI Risk Manager',
     subtitle: 'Fraud & Chargeback Detection',

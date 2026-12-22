@@ -8,6 +8,7 @@ import { projects } from '../data/profile.js'
 const linkMeta = {
   github: { label: 'Code', icon: Github },
   live: { label: 'Live demo', icon: ExternalLink },
+  study: { label: 'Case study', icon: FileText },
   paper: { label: 'Paper', icon: FileText },
   huggingface: { label: 'Hugging Face Model', icon: Brain },
 }
