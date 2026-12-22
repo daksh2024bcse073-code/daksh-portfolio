@@ -85,9 +85,9 @@ export default function Hero() {
           <div className="terminal-window overflow-hidden rounded-2xl">
             <div className="flex items-center justify-between border-b border-border bg-bg/60 px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E58A52]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#A5A5A0]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#6F7776]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+                <span className="h-2.5 w-2.5 rounded-full bg-accent2/60" />
+                <span className="h-2.5 w-2.5 rounded-full bg-accent2/30" />
               </div>
               <div className="flex items-center gap-2 font-mono text-[11px] text-muted sm:text-xs">
                 <Terminal size={13} /> daksh@portfolio: ~
