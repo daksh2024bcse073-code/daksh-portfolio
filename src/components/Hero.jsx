@@ -12,6 +12,53 @@ const terminalRows = [
   ['venture', 'Founder / Creator · FirstDraft'],
 ]
 
+// Two matching periods keep the ribbon seamless as it travels left.
+const strands = Array.from({ length: 28 }, (_, i) => {
+  const y = 28 + i * 4
+  const wave = `c 110 0 170 ${y} 300 ${y} s 190 ${-2*y} 300 ${-2*y} s 190 ${y} 300 ${y}`
+  return <path key={i} d={`M0 160 ${wave} ${wave}`} opacity={0.28 + i / 42} />
+})
+
+function SignalRibbon() {
+  return (
+    <div className="signal-ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1800 320" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="1.2">
+        {strands}
+      </svg>
+    </div>
+  )
+}
+
+const motionStyles = `
+  .signal-ribbon {
+    position: absolute;
+    inset: auto -5% 0;
+    height: clamp(180px, 34vw, 400px);
+    color: rgb(var(--accent2));
+    opacity: .37;
+    transform: rotate(-8deg);
+    mask-image: linear-gradient(to top, transparent, black 35%, black 65%, transparent);
+  }
+  .signal-ribbon svg { width: 200%; max-width: none; height: 100%; }
+  .signal-bars { display: flex; gap: 3px; align-items: center; margin-left: auto; }
+  .signal-bars i { width: 2px; border-radius: 2px; background: rgb(var(--accent2)); }
+  @media (max-width: 640px) {
+    .signal-ribbon { height: 240px; bottom: 36%; opacity: .23; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .signal-ribbon svg { animation: signal-flow 24s linear infinite; }
+    .signal-bars i { animation: signal-level 1.15s ease-in-out infinite alternate; }
+    .hero-section .terminal-line { animation: terminal-print .45s ease-out backwards; }
+    .hero-copy > * { animation: copy-arrive .6s ease-out backwards; }
+    .hero-copy > :nth-child(n+3) { animation-delay: .12s; }
+    .hero-copy > :nth-child(n+6) { animation-delay: .24s; }
+  }
+  @keyframes signal-flow { to { transform: translateX(-50%); } }
+  @keyframes signal-level { from { transform: scaleY(.22); } to { transform: scaleY(1); } }
+  @keyframes terminal-print { from { opacity: 0; transform: translateX(-10px); } }
+  @keyframes copy-arrive { from { opacity: 0; transform: translateY(12px); } }
+`
+
 export default function Hero() {
   const typed = useTyped(person.roles)
 
@@ -20,9 +67,8 @@ export default function Hero() {
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
       <div className="hero-tech-backdrop pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="hero-tech-label">ENGINEERING / INTELLIGENCE</div>
-        <div className="hero-scanline" />
-        <div className="hero-orbit hero-orbit-one" />
-        <div className="hero-orbit hero-orbit-two" />
+        <style>{motionStyles}</style>
+        <SignalRibbon />
         <div className="hero-data-tag hero-data-tag-one"><span>SYS.01</span> NEURAL SYSTEMS</div>
         <div className="hero-data-tag hero-data-tag-two"><span>DS//</span> BUILDING THE FUTURE</div>
         <div className="hero-code-fragment hero-code-one">&lt; intelligence /&gt;<br /><b>model.train()</b><br />deploy("ideas")</div>
@@ -107,8 +153,8 @@ export default function Hero() {
               </div>
 
               <div className="mt-6">
-                {terminalRows.map(([label, value]) => (
-                  <div key={label} className="terminal-line">
+                {terminalRows.map(([label, value], index) => (
+                  <div key={label} className="terminal-line" style={{ animationDelay: (260 + index * 85) + "ms" }}>
                     <span className="text-accent2">{label}</span>
                     <span className="break-words font-sans text-muted">{value}</span>
                   </div>
@@ -126,6 +172,11 @@ export default function Hero() {
               <div className="mt-4 flex items-center gap-2 text-muted">
                 <span className="text-accent">daksh@portfolio</span><span>~</span><span>$</span>
                 <span className="h-4 w-2 animate-blink bg-accent" />
+                <span className="signal-bars" aria-hidden="true">
+                  {[5, 9, 15, 8, 18, 11, 6, 13, 19, 10, 14, 7, 4].map((height, i) => (
+                    <i key={i} style={{ height, animationDelay: (-i * .19) + 's' }} />
+                  ))}
+                </span>
               </div>
             </div>
           </div>
