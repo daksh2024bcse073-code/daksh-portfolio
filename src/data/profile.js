@@ -189,7 +189,7 @@ export const projects = [
       { value: '45', label: 'fraud rings' },
     ],
     tech: ['Python', 'XGBoost', 'Scikit-learn', 'Pandas', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'TypeScript', 'Tailwind CSS', 'Docker'],
-    links: { github: PLACEHOLDER, live: PLACEHOLDER }, // TODO: add repo / demo URLs
+    links: { github: 'https://github.com/daksh2024bcse073-code/ai-risk-manager', live: 'https://ai-risk-manager-omega.vercel.app/' },
   },
   {
     title: 'FauxHate',
