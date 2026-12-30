@@ -901,3 +901,36 @@ main > section:not(.hero-section)::before {
 .project-card .project-metric {
   background: linear-gradient(125deg,rgb(var(--accent) / .055),rgb(var(--bg) / .64));
 }
+
+.project-art {
+  width: 100%;
+  margin-top: 1rem;
+  color: rgb(var(--accent2));
+  border-radius: 14px;
+  border: 1px solid rgb(var(--accent) / .18);
+  background: radial-gradient(ellipse, rgb(var(--accent) / .14), transparent 75%),
+    radial-gradient(rgb(var(--accent) / .18) .8px, transparent 1px) center / 14px 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-band { transform-origin: center; animation: voice-level .95s ease-in-out infinite alternate; }
+  .radar-arm { transform-origin: center; animation: radar-turn 5s linear infinite; }
+  .signal-route { stroke-dasharray: 32 420; animation: route-flow 3s linear infinite; }
+  .inspect-line { animation: inspect 3s ease-in-out infinite alternate; }
+  .plan-trace { stroke-dasharray: 1; animation: sketch 5s ease-in-out infinite alternate; }
+  @supports (animation-timeline: scroll()) {
+    body::after {
+      content: ''; position: fixed; inset: 0 0 auto; height: 3px; z-index: 100;
+      pointer-events: none; background: rgb(var(--accent2)); transform-origin: left;
+      animation: reading-progress linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes voice-level { from { transform: scaleY(.24); } to { transform: scaleY(1); } }
+@keyframes radar-turn { to { transform: rotate(360deg); } }
+@keyframes route-flow { to { stroke-dashoffset: -452; } }
+@keyframes inspect { to { transform: translateX(288px); } }
+@keyframes sketch { 0% { stroke-dashoffset: 1; } 80%,100% { stroke-dashoffset: 0; } }
+.contact-layout > * { min-width: 0; }
+.contact-layout { overflow-wrap: anywhere; }
+.contact-channel-list { grid-template-columns: minmax(0, 1fr); }

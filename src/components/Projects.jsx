@@ -1,3 +1,4 @@
+import ProjectArt from './ProjectArt.jsx'
 import { ArrowUpRight, Github, ExternalLink, FileText, Check, Brain } from 'lucide-react'
 import Section from './Section.jsx'
 import Reveal from './Reveal.jsx'
@@ -39,6 +40,7 @@ export default function Projects() {
                   </span>
                 </div>
 
+                <ProjectArt title={p.title} />
                 <h3 className="mt-5 font-display text-2xl font-bold">{p.title}</h3>
                 <p className={`text-sm font-medium ${a.text}`}>{p.subtitle}</p>
                 <p className="mt-3 text-base font-medium leading-relaxed text-muted">{p.description}</p>
