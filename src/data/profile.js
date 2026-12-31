@@ -455,10 +455,10 @@ export const softSkills = [
 ]
 
 export const navItems = [
+  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
   { id: 'research', label: 'Research' },
   { id: 'internships', label: 'Internships' },
   { id: 'achievements', label: 'Achievements' },

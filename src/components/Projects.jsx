@@ -1,7 +1,9 @@
+import { useState } from 'react'
+import Field from './Field'
 import ProjectArt from './ProjectArt.jsx'
 import { ArrowUpRight, Github, ExternalLink, FileText, Check, Brain } from 'lucide-react'
 import Section from './Section.jsx'
-import Reveal from './Reveal.jsx'
+
 import Card from './Card.jsx'
 import { accents } from '../data/accents.js'
 import { projects } from '../data/profile.js'
@@ -14,21 +16,32 @@ const linkMeta = {
   huggingface: { label: 'Hugging Face Model', icon: Brain },
 }
 
+const pipelines = {
+  Jarvis: ['Voice', 'Whisper', 'Qwen 2.5', 'Response'],
+  'AI Risk Manager': ['Payment', 'Features', 'XGBoost', 'Decision'],
+  FauxHate: ['Comment', 'Tokens', 'XLM-R', '4 predictions'],
+  ResPlan: ['Plot size', 'Rooms', 'Constraints', 'Floor plan'],
+}
+
 export default function Projects() {
+  const [index, select] = useState(0)
+  const p = projects[index]
+  const a = accents[p.accent]
+  const Icon = p.icon
   return (
-    <Section
-      id="projects"
-      eyebrow="04 · Projects"
-      title="Featured projects"
-      subtitle="Machine learning, NLP and full-stack work, from research to hackathon builds."
-      alt
-    >
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map((p, i) => {
-          const a = accents[p.accent]
-          const Icon = p.icon
-          return (
-            <Reveal key={p.title} delay={(i % 2) * 100}>
+    <Section id="projects" eyebrow="01 · Projects" title="Selected work"
+      subtitle="Choose a project or rotate the globe and select a numbered node.">
+      <div className="explorer">
+        <div className="atlas">
+          <Field selected={index} choose={select}/>
+          <div className="choices">
+            {projects.map((project,i)=>
+              <button key={project.title} aria-pressed={index===i} onClick={()=>select(i)}>
+                <span>0{i+1}</span>{project.title}
+              </button>)}
+          </div>
+        </div>
+        <div aria-live="polite" className="study" key={p.title}>
               <Card className="project-card flex h-full flex-col border-border/90">
                 <div className={`absolute inset-x-0 top-0 h-1 ${a.solid}`} />
                 <div className="flex items-start justify-between gap-4">
@@ -54,6 +67,11 @@ export default function Projects() {
                   ))}
                 </div>
 
+                {pipelines[p.title] && <ol className="pipeline" aria-label="Processing stages">
+                  {pipelines[p.title].map((step,i)=><li key={step} style={{animationDelay:i+'s'}}>{step}</li>)}
+                </ol>}
+                <details className="mt-5">
+                  <summary className="cursor-pointer text-accent2">Implementation details</summary>
                 <ul className="mt-5 space-y-2.5 text-sm font-medium text-muted">
                   {p.highlights.map((h) => (
                     <li key={h} className="flex gap-2.5">
@@ -61,7 +79,7 @@ export default function Projects() {
                       <span>{h}</span>
                     </li>
                   ))}
-                </ul>
+                </ul></details>
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {p.tech.map((t) => (
@@ -72,7 +90,7 @@ export default function Projects() {
                 </div>
 
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                  {Object.entries(p.links).map(([key, href]) => {
+                  {Object.entries(p.links).filter(([,url])=>url && url!=="#").map(([key, href]) => {
                     const { label, icon: LinkIcon } = linkMeta[key]
                     const isPlaceholder = href === '#'
                     return (
@@ -92,9 +110,7 @@ export default function Projects() {
                   })}
                 </div>
               </Card>
-            </Reveal>
-          )
-        })}
+        </div>
       </div>
     </Section>
   )

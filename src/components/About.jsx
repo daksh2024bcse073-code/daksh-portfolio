@@ -6,7 +6,7 @@ import { about, person } from '../data/profile.js'
 
 export default function About() {
   return (
-    <Section id="about" eyebrow="01 · About" title="About me">
+    <Section id="about" eyebrow="02 · About" title="About me">
       <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
           {about.paragraphs.map((p) => (

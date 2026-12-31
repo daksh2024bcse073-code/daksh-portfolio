@@ -26,8 +26,6 @@ export default function App() {
         <div className="site-pulse site-pulse-a" />
         <div className="site-pulse site-pulse-b" />
         <div className="site-pulse site-pulse-c" />
-        <div className="site-hud site-hud-left">DS / SYSTEMS<br /><span>CREATIVE ENGINEERING</span></div>
-        <div className="site-hud site-hud-right">SIGNAL: ACTIVE<br /><span>BUILD · TEST · DEPLOY</span></div>
         <svg className="site-circuit" viewBox="0 0 1440 900" preserveAspectRatio="none">
           <path d="M0 180H150V250H260V330H390 M1440 110H1300V190H1190V270H1080 M0 690H180V620H300V550H430 M1440 720H1290V640H1170V560H1040" />
           <path d="M720 0V105H650V175H570V250 M860 900V800H930V730H1010V660 M350 0V80H430V145H510V220 M1110 900V820H1040V755H960V690" />
@@ -37,10 +35,10 @@ export default function App() {
       <Navbar />
       <main className="site-content">
         <Hero />
+        <Projects />
         <About />
         <Education />
         <Skills />
-        <Projects />
         <Research />
         <Internships />
         <Achievements />

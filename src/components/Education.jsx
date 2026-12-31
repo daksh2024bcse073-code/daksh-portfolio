@@ -5,7 +5,7 @@ import { education } from '../data/profile.js'
 
 export default function Education() {
   return (
-    <Section id="education" eyebrow="02 · Education" title="Education" alt>
+    <Section id="education" eyebrow="03 · Education" title="Education" alt>
       <ol className="relative mx-auto max-w-3xl space-y-8 border-l border-border pl-8">
         {education.map((e, i) => (
           <Reveal as="li" key={e.title} delay={i * 100} className="relative">

@@ -7,7 +7,7 @@ export default function Skills() {
   return (
     <Section
       id="skills"
-      eyebrow="03 · Technical skills"
+      eyebrow="04 · Technical skills"
       title="Tools & technologies"
       subtitle="What I work with across software development, machine learning and NLP."
     >
