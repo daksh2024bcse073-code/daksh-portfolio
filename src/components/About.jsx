@@ -1,65 +1,48 @@
-import { education, achievements, leadership, links } from '../data/profile'
-import Section from './Section'
+import { Target } from 'lucide-react'
+import Section from './Section.jsx'
+import Reveal from './Reveal.jsx'
+import Card from './Card.jsx'
+import { about, person } from '../data/profile.js'
+
 export default function About() {
   return (
-    <Section id="about" title="About" n="05">
-      <div className="split">
-        <div>
-          <h3>From experiments to applications</h3>
-          <p>
-            I’m a computer science undergraduate at NIT Srinagar. My work starts
-            with a question I can test. How long should a voice assistant wait
-            through a pause? What happens to a classifier when the rare examples
-            become more common?
-          </p>
-          <p>
-            I use Python for experiments and inference, then build APIs and
-            React interfaces so people can try the results.
-          </p>
-        </div>
-        <div id="education">
-          <h3>Education</h3>
-          {education.map((e) => (
-            <p key={e.title}>
-              <strong>{e.title}</strong>
-              <br />
-              {e.place}
-              <br />
-              {e.period} {e.detail}
-            </p>
+    <Section id="about" eyebrow="02 · About" title="About me">
+      <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
+          {about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
           ))}
-        </div>
-      </div>
-      <div id="achievements">
-        <h3>Achievements</h3>
-        <p>
-          {achievements[0].items
-            .slice(0, 3)
-            .map((x) => x.label + ' · ' + x.value)
-            .join('　 /　 ')}{' '}
-        </p>
-        <p>
-          Led SmartInspect-AI through the college shortlist for Smart India
-          Hackathon 2026.
-        </p>
-      </div>
-      <div id="leadership">
-        <h3>Leadership & community</h3>
-        <p>
-          As a student executive with the NIT Srinagar Business Club, I helped
-          organize FinTech Fusion and Case Clash. I also participate in the
-          Technology Club and started{' '}
-          <a href={links.firstdraft}>FirstDraft ↗</a>, a digital product
-          venture.
-        </p>
-        <details>
-          <summary>Campus activities</summary>
-          <ul>
-            {leadership[0].bullets.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </details>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
+            <span>
+              <span className="text-fg">Native place:</span> {person.hometown}
+            </span>
+            <span>
+              <span className="text-fg">Based in:</span> {person.location}
+            </span>
+          </div>
+        </Reveal>
+
+        <Reveal delay={120} className="space-y-5">
+          <Card className="about-interest-card">
+            <h3 className="font-display text-lg font-semibold">Areas of interest</h3>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {about.interests.map((i) => (
+                <span key={i} className="chip">
+                  {i}
+                </span>
+              ))}
+            </div>
+          </Card>
+          <Card className="objective-card">
+            <div className="flex items-start gap-3">
+              <Target size={20} className="mt-0.5 shrink-0 text-accent4" />
+              <div>
+                <h3 className="font-display text-lg font-semibold">Career objective</h3>
+                <p className="mt-2 text-base font-medium leading-relaxed text-muted">{about.objective}</p>
+              </div>
+            </div>
+          </Card>
+        </Reveal>
       </div>
     </Section>
   )
