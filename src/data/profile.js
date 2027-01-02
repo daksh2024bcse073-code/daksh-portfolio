@@ -176,7 +176,7 @@ export const projects = [
     icon: ShieldCheck,
     accent: 'accent4',
     description:
-      'An intelligent financial fraud detection system designed to identify suspicious transactions, analyze transaction risk and detect potential fraud rings using machine learning.',
+      'To test fraud detection without exposing customer data, I generated about 110,000 synthetic transactions with 45 planted fraud rings and trained a risk model.',
     highlights: [
       'Created a synthetic fintech dataset of approximately 110,000 transactions',
       'Incorporated 45 planted fraud rings into the dataset',
@@ -198,7 +198,7 @@ export const projects = [
     icon: Languages,
     accent: 'accent2',
     description:
-      'An NLP research project on detecting fake hate-related content in Hindi-English code-mixed social media comments, using transformer-based architectures and a multi-task classification setup.',
+      'Hindi–English comments can contain both false claims and abuse. A shared encoder predicts misinformation, hate speech, target and severity separately.',
     highlights: [
       'Four tasks: fake detection, hate detection, target detection and severity detection',
       'XLM-RoBERTa-based multi-task classification architecture',
