@@ -5,8 +5,8 @@ import { projects } from '../data/profile'
 const tau = Math.PI * 2
 function geometry(globe) {
   const points = []
-  const rows = globe ? 41 : 52
-  const cols = globe ? 100 : 160
+  const rows = globe ? 41 : 76
+  const cols = globe ? 100 : 300
   for (let j=0; j<rows; j++) {
     const v = tau*j/rows
     for(let i=0;i<cols;i++){
@@ -15,8 +15,15 @@ function geometry(globe) {
         const lat = Math.PI*(j/(rows-1)-.5)
         points.push([Math.cos(lat)*Math.cos(u),Math.sin(lat),Math.cos(lat)*Math.sin(u)])
       } else {
-        const r = .68 + .31*Math.cos(v) + .09*Math.cos(3*u)
-        points.push([r*Math.cos(u),r*Math.sin(u),.34*Math.sin(v)+.35*Math.sin(3*u)])
+        // A tube following a trefoil, sampled in the normal plane.
+        const path = t => [Math.sin(t)+2*Math.sin(2*t), Math.cos(t)-2*Math.cos(2*t), -Math.sin(3*t)]
+        const center = path(u)
+        const [dx,dy,dz] = path(u+.001).map((n,k)=>n-center[k])
+        const h = Math.hypot(dx,dy), length = Math.hypot(h,dz)
+        const normal = [-dy/h,dx/h,0]
+        const binormal = [-dx*dz/h/length,-dy*dz/h/length,h/length]
+        const radius = .82+.075*Math.sin(6*v+3*u)
+        points.push(center.map((n,k)=>(n+radius*(normal[k]*Math.cos(v)+binormal[k]*Math.sin(v)))/3.65))
       }
     }
   }
@@ -40,31 +47,31 @@ export default function Field({ selected, choose }) {
     function draw(now){
       if(!visible) return
       if(!reduce.matches && !root.matches(".paused")) frame=requestAnimationFrame(draw)
-      if(now-last<32 && !reduce.matches && !root.matches(".paused")) return
+      if(last && now-last<32 && !reduce.matches && !root.matches(".paused")) return
       if(!reduce.matches && start===null && !root.matches('.paused') && !root.querySelector('.field-node:hover, .field-node:focus-visible')) time+=Math.min(now-last,60)/1000
       last=now
       const progress=reduce.matches?0:Math.min(1,Math.max(0,-root.getBoundingClientRect().top/width))
-      const angle=turn+time*.17+progress*1.5
-      const tilt=globe ? .28:.82+.22*Math.sin(time*.6)+progress*.5
+      const angle=turn+time*(globe ? .17 : .07)-.32+progress*1.5
+      const tilt=globe ? .28:.34+.18*Math.sin(time*.4)+progress*.5
       const c=Math.cos(angle),s=Math.sin(angle),a=Math.cos(tilt),b=Math.sin(tilt)
       ctx.clearRect(0,0,600,600)
       for(let i=0;i<points.length;i++){
         const [x,y,z]=points[i]
         const X=x*c-z*s, Z=x*s+z*c
         const depth=y*b+Z*a
-        const scale=(globe?225:218)*(1+progress*.22)/(1-depth*.19)
+        const scale=(globe?225:265)*(1+progress*.22)/(1-depth*.19)
         const p=screen[i]
         p[0]=300+X*scale
-        p[1]=300+(y*a-Z*b)*scale
+        p[1]=(globe?300:331)+(y*a-Z*b)*scale
         p[2]=depth
       }
-      ctx.strokeStyle='#4ffcb1'
+      ctx.strokeStyle='#b298ff'
       ctx.lineWidth=.78
-      ctx.globalAlpha=globe ? .21:.29
+      ctx.globalAlpha=globe ? .21:.16
       ctx.beginPath()
       for(let i=0;i<screen.length;i++){
         const [x,y]=screen[i]
-        if(i%cols% (globe?5:4)===0 && i>=cols){
+        if(i%cols% (globe?5:30)===0 && i>=cols){
           ctx.moveTo(x,y);ctx.lineTo(screen[i-cols][0],screen[i-cols][1])
         }
         if(i%cols && (!globe || Math.floor(i/cols)%4===0)){
@@ -72,11 +79,11 @@ export default function Field({ selected, choose }) {
         }
       }
       ctx.stroke()
-      ctx.fillStyle='#8affe0'
+      ctx.fillStyle='#e0d6ff'
       for(let i=0;i<screen.length;i++){
         const [x,y,z]=screen[i]
-        const bright=i%97===0
-        const size=bright?4:1.55+z
+        const bright=i%223===0
+        const size=bright?2.7:1.42+z*.75
         ctx.globalAlpha=bright?1:Math.max(.12,.54+.45*z)
         ctx.fillRect(x-size/2,y-size/2,size,size)
       }
@@ -88,6 +95,8 @@ export default function Field({ selected, choose }) {
     }
     function refresh(){
       cancelAnimationFrame(frame)
+      if(!visible)return
+      last=0
       width=root.clientWidth || 1
       canvas.width=canvas.height=Math.ceil(width*Math.min(devicePixelRatio,2))
       ctx.scale(canvas.width/600,canvas.width/600)

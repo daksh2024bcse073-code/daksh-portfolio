@@ -4,7 +4,7 @@ import { links, navItems, person } from '../data/profile.js'
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-surface/50">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+      <div className="wrap py-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="font-display text-xl font-bold">

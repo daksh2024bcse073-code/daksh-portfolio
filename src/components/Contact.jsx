@@ -104,7 +104,7 @@ export default function Contact() {
                 <span className="contact-channel-icon"><Icon size={19} /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[10px] uppercase tracking-[.2em] text-accent2">0{index + 1} / {label}</span>
-                  <span className="mt-1 block truncate text-sm font-semibold text-fg">{value}</span>
+                  <span className="mt-1 block break-all text-sm font-semibold text-fg">{value}</span>
                 </span>
                 <ArrowUpRight size={17} className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent2" />
               </a>

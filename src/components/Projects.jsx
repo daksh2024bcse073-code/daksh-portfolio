@@ -27,7 +27,6 @@ export default function Projects() {
   const [index, select] = useState(0)
   const p = projects[index]
   const a = accents[p.accent]
-  const Icon = p.icon
   return (
     <Section id="projects" eyebrow="01 · Projects" title="Selected work"
       subtitle="Choose a project or rotate the globe and select a numbered node.">
@@ -43,17 +42,16 @@ export default function Projects() {
         </div>
         <div aria-live="polite" className="study" key={p.title}>
               <Card className="project-card flex h-full flex-col border-border/90">
-                <div className={`absolute inset-x-0 top-0 h-1 ${a.solid}`} />
                 <div className="flex items-start justify-between gap-4">
                   <span className={`grid h-12 w-12 place-items-center rounded-2xl ${a.soft} ${a.text}`}>
-                    <Icon size={22} />
+                    0{index+1}
                   </span>
                   <span className="text-right font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-accent2">
                     {p.category}
                   </span>
                 </div>
 
-                <ProjectArt title={p.title} />
+                <div className="preview"><ProjectArt title={p.title} /></div>
                 <h3 className="mt-5 font-display text-2xl font-bold">{p.title}</h3>
                 <p className={`text-sm font-medium ${a.text}`}>{p.subtitle}</p>
                 <p className="mt-3 text-base font-medium leading-relaxed text-muted">{p.description}</p>
